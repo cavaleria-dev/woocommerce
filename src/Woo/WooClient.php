@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace WcMs\Woo;
 
+use WcMs\Http\ApiRequestHeaders;
+
 final class WooClient implements WooCatalogGateway
 {
     public function __construct(
@@ -108,7 +110,7 @@ final class WooClient implements WooCatalogGateway
             CURLOPT_CUSTOMREQUEST => $method,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_TIMEOUT => $this->timeoutSeconds,
-            CURLOPT_HTTPHEADER => ['Accept: application/json', 'Content-Type: application/json'],
+            CURLOPT_HTTPHEADER => ApiRequestHeaders::wooCommerce($payload !== null),
         ]);
         if ($payload !== null) {
             curl_setopt($curl, CURLOPT_POSTFIELDS, json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));

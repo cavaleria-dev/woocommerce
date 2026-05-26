@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace WcMs\MoySklad;
 
+use WcMs\Http\ApiRequestHeaders;
 use WcMs\Support\PhoneNormalizer;
 
 final class MoySkladClient implements MoySkladGateway, MoySkladCatalogGateway
@@ -143,11 +144,8 @@ final class MoySkladClient implements MoySkladGateway, MoySkladCatalogGateway
             CURLOPT_CUSTOMREQUEST => $method,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_TIMEOUT => $this->timeoutSeconds,
-            CURLOPT_HTTPHEADER => [
-                'Authorization: Bearer ' . $this->token,
-                'Accept: application/json;charset=utf-8',
-                'Content-Type: application/json;charset=utf-8',
-            ],
+            CURLOPT_ENCODING => 'gzip',
+            CURLOPT_HTTPHEADER => ApiRequestHeaders::moySklad($this->token, false),
         ]);
 
         $body = curl_exec($curl);
@@ -174,15 +172,12 @@ final class MoySkladClient implements MoySkladGateway, MoySkladCatalogGateway
     {
         $url = str_starts_with($path, 'http') ? $path : $this->baseUrl . $path;
         $curl = curl_init($url);
-        $headers = [
-            'Authorization: Bearer ' . $this->token,
-            'Accept: application/json;charset=utf-8',
-            'Content-Type: application/json;charset=utf-8',
-        ];
+        $headers = ApiRequestHeaders::moySklad($this->token, $payload !== null);
         curl_setopt_array($curl, [
             CURLOPT_CUSTOMREQUEST => $method,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_TIMEOUT => $this->timeoutSeconds,
+            CURLOPT_ENCODING => 'gzip',
             CURLOPT_HTTPHEADER => $headers,
         ]);
         if ($payload !== null) {
