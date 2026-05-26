@@ -1,0 +1,25 @@
+{
+  "name": "cavaleria/wc-moysklad",
+  "description": "Simple PHP integration between WooCommerce and MoySklad for api.cavaleria.ru",
+  "type": "project",
+  "license": "proprietary",
+  "require": {
+    "php": "^8.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "WcMs\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "WcMs\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/run.php"
+  },
+  "config": {
+    "sort-packages": true
+  }
+}
